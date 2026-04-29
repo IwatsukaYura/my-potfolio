@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { profile } from "@/data/profile";
-import { GithubIcon } from "@/components/icons";
+import Image from 'next/image';
+import { motion } from 'framer-motion';
+import { profile } from '@/data/profile';
+import { GithubIcon } from '@/components/icons';
 
 export function Hero() {
-  const githubHandle = profile.github.replace(/^@/, "");
-  const githubUrl = githubHandle ? `https://github.com/${githubHandle}` : "";
+  const githubHandle = profile.github.replace(/^@/, '');
+  const githubUrl = githubHandle ? `https://github.com/${githubHandle}` : '';
 
   return (
     <section
@@ -17,27 +17,27 @@ export function Hero() {
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+        transition={{ duration: 0.8, ease: 'easeOut' }}
         className="flex flex-col items-center text-center max-w-3xl"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
+          transition={{ duration: 0.7, delay: 0.1, ease: 'easeOut' }}
           className="relative mb-10"
         >
           <div
             className="absolute inset-0 rounded-full blur-2xl"
             style={{
               background:
-                "radial-gradient(circle, rgba(65, 229, 154, 0.5), transparent 70%)",
+                'radial-gradient(circle, rgba(65, 229, 154, 0.5), transparent 70%)',
             }}
           />
           <div
             className="relative w-36 h-36 md:w-44 md:h-44 rounded-full border-2 overflow-hidden"
             style={{
-              borderColor: "var(--accent)",
-              boxShadow: "0 0 40px rgba(65, 229, 154, 0.25)",
+              borderColor: 'var(--accent)',
+              boxShadow: '0 0 40px rgba(65, 229, 154, 0.25)',
             }}
           >
             <Image
@@ -53,9 +53,9 @@ export function Hero() {
 
         <p
           className="font-mono text-xs md:text-sm tracking-[0.3em] uppercase mb-4"
-          style={{ color: "var(--accent)" }}
+          style={{ color: 'var(--accent)' }}
         >
-          {"// "}SRE × Cloud Native
+          SRE × Cloud Native
         </p>
 
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-3">
@@ -64,20 +64,20 @@ export function Hero() {
 
         <p
           className="font-mono text-sm md:text-base tracking-widest mb-6"
-          style={{ color: "var(--text-secondary)" }}
+          style={{ color: 'var(--text-secondary)' }}
         >
           {profile.nameEn}
         </p>
 
         <div className="flex items-center gap-3 mb-8 text-sm md:text-base">
-          <span style={{ color: "var(--text-muted)" }}>{profile.role}</span>
-          <span style={{ color: "var(--accent)" }}>/</span>
+          <span style={{ color: 'var(--text-muted)' }}>{profile.role}</span>
+          <span style={{ color: 'var(--accent)' }}>/</span>
           <a
             href={profile.companyUrl}
             target="_blank"
             rel="noreferrer"
             className="transition-colors hover:opacity-80"
-            style={{ color: "var(--accent)" }}
+            style={{ color: 'var(--accent)' }}
           >
             {profile.company}
           </a>
@@ -85,7 +85,7 @@ export function Hero() {
 
         <p
           className="text-base md:text-lg leading-relaxed max-w-xl"
-          style={{ color: "var(--text-secondary)" }}
+          style={{ color: 'var(--text-secondary)' }}
         >
           {profile.intro}
         </p>
@@ -98,14 +98,14 @@ export function Hero() {
             aria-label="GitHub Profile"
             className="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-md border font-mono text-xs tracking-[0.2em] uppercase transition-all hover:-translate-y-0.5"
             style={{
-              borderColor: "var(--border-subtle)",
-              color: "var(--text-secondary)",
-              background: "rgba(39, 44, 65, 0.4)",
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-secondary)',
+              background: 'rgba(39, 44, 65, 0.4)',
             }}
           >
             <GithubIcon size={16} />
             <span>GitHub</span>
-            <span style={{ color: "var(--accent)" }}>@{githubHandle}</span>
+            <span style={{ color: 'var(--accent)' }}>@{githubHandle}</span>
           </a>
         )}
       </motion.div>
@@ -118,7 +118,7 @@ export function Hero() {
       >
         <span
           className="font-mono text-[10px] tracking-[0.3em] uppercase"
-          style={{ color: "var(--text-muted)" }}
+          style={{ color: 'var(--text-muted)' }}
         >
           Scroll
         </span>
@@ -126,7 +126,7 @@ export function Hero() {
           className="w-px h-10"
           style={{
             background:
-              "linear-gradient(to bottom, var(--accent), transparent)",
+              'linear-gradient(to bottom, var(--accent), transparent)',
           }}
         />
       </motion.div>
