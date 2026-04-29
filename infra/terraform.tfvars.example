@@ -1,0 +1,6 @@
+bucket_name = "iwatsuka-portfolio-2026"
+alert_email = "iwatsukayura@gmail.com"
+
+# region             = "ap-northeast-1"
+# project_name       = "iwatsuka-portfolio"
+# monthly_budget_usd = 1

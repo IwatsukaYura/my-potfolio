@@ -1,0 +1,78 @@
+name: Deploy to AWS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ap-northeast-1
+  AWS_DEPLOY_ROLE_ARN: arn:aws:iam::805865757574:role/iwatsuka-portfolio-github-deploy
+  S3_BUCKET: iwatsuka-portfolio-2026
+  CLOUDFRONT_DISTRIBUTION_ID: E27MML3WQ4E3QL
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (Next.js static export)
+        run: npm run build
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Sync HTML and assets to S3
+        run: |
+          aws s3 sync out/ s3://${{ env.S3_BUCKET }}/ \
+            --delete \
+            --cache-control "public, max-age=300, s-maxage=86400"
+
+      - name: Override cache for immutable Next.js static assets
+        run: |
+          aws s3 sync out/_next/static/ s3://${{ env.S3_BUCKET }}/_next/static/ \
+            --cache-control "public, max-age=31536000, immutable"
+
+      - name: Invalidate CloudFront
+        id: invalidate
+        run: |
+          INVALIDATION_ID=$(aws cloudfront create-invalidation \
+            --distribution-id ${{ env.CLOUDFRONT_DISTRIBUTION_ID }} \
+            --paths "/*" \
+            --query 'Invalidation.Id' \
+            --output text)
+          echo "invalidation_id=$INVALIDATION_ID" >> "$GITHUB_OUTPUT"
+          echo "Invalidation: $INVALIDATION_ID"
+
+      - name: Summary
+        run: |
+          {
+            echo "## Deploy summary"
+            echo ""
+            echo "- Site: https://dag5f6i833qe.cloudfront.net"
+            echo "- Bucket: ${{ env.S3_BUCKET }}"
+            echo "- Invalidation: ${{ steps.invalidate.outputs.invalidation_id }}"
+            echo "- Commit: ${{ github.sha }}"
+          } >> "$GITHUB_STEP_SUMMARY"
