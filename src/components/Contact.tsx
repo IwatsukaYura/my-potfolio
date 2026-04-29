@@ -10,32 +10,41 @@ interface ContactLink {
   href: string;
 }
 
+function parseSocialEntry(
+  value: string,
+  defaultBase: string,
+): { handle: string; url: string } {
+  if (/^https?:\/\//.test(value)) {
+    try {
+      const parsed = new URL(value);
+      const handle = parsed.pathname.split("/").filter(Boolean).pop() ?? "";
+      return { handle, url: value };
+    } catch {
+      return { handle: value, url: value };
+    }
+  }
+  const handle = value.replace(/^@/, "");
+  return { handle, url: `${defaultBase}${handle}` };
+}
+
 function buildContactLinks(): ContactLink[] {
   const { x, linkedin, zenn } = profile.social;
   const links: ContactLink[] = [];
 
   if (x) {
-    const handle = x.replace(/^@/, "");
-    links.push({
-      label: "X",
-      value: `@${handle}`,
-      href: `https://x.com/${handle}`,
-    });
+    const { handle, url } = parseSocialEntry(x, "https://x.com/");
+    links.push({ label: "X", value: `@${handle}`, href: url });
   }
   if (linkedin) {
-    links.push({
-      label: "LinkedIn",
-      value: linkedin,
-      href: `https://www.linkedin.com/in/${linkedin}`,
-    });
+    const { handle, url } = parseSocialEntry(
+      linkedin,
+      "https://www.linkedin.com/in/",
+    );
+    links.push({ label: "LinkedIn", value: handle, href: url });
   }
   if (zenn) {
-    const handle = zenn.replace(/^@/, "");
-    links.push({
-      label: "Zenn",
-      value: `@${handle}`,
-      href: `https://zenn.dev/${handle}`,
-    });
+    const { handle, url } = parseSocialEntry(zenn, "https://zenn.dev/");
+    links.push({ label: "Zenn", value: `@${handle}`, href: url });
   }
 
   return links;

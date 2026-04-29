@@ -1,25 +1,25 @@
-import type { Metadata } from "next";
-import { Open_Sans, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+import type { Metadata } from 'next';
+import { Open_Sans, JetBrains_Mono } from 'next/font/google';
+import './globals.css';
 
 const openSans = Open_Sans({
-  variable: "--font-open-sans",
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
-  display: "swap",
+  variable: '--font-open-sans',
+  weight: ['400', '600', '700'],
+  subsets: ['latin'],
+  display: 'swap',
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  weight: ["400", "500", "700"],
-  subsets: ["latin"],
-  display: "swap",
+  variable: '--font-jetbrains-mono',
+  weight: ['400', '500', '700'],
+  subsets: ['latin'],
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: "Yuraku Iwatsuka | SRE & Cloud Native Engineer",
+  title: 'Yura Iwatsuka | SRE & Cloud Native Engineer',
   description:
-    "岩塚由楽 / 3-shake Inc. — SRE分野とクラウドネイティブアプリケーション開発を専門とするエンジニア。",
+    '岩塚由楽 / 3-shake Inc. — SRE分野とクラウドネイティブアプリケーション開発を専門とするエンジニア。',
 };
 
 export default function RootLayout({
