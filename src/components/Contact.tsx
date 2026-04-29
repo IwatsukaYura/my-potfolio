@@ -1,30 +1,29 @@
 "use client";
 
+import type { ComponentType } from "react";
 import { motion } from "framer-motion";
 import { profile } from "@/data/profile";
-import { GithubIcon } from "@/components/icons";
+import {
+  GithubIcon,
+  LinkedInIcon,
+  XIcon,
+  ZennIcon,
+} from "@/components/icons";
+
+interface SocialIconProps {
+  size?: number;
+  className?: string;
+}
 
 interface ContactLink {
   label: string;
-  value: string;
   href: string;
+  Icon: ComponentType<SocialIconProps>;
 }
 
-function parseSocialEntry(
-  value: string,
-  defaultBase: string,
-): { handle: string; url: string } {
-  if (/^https?:\/\//.test(value)) {
-    try {
-      const parsed = new URL(value);
-      const handle = parsed.pathname.split("/").filter(Boolean).pop() ?? "";
-      return { handle, url: value };
-    } catch {
-      return { handle: value, url: value };
-    }
-  }
-  const handle = value.replace(/^@/, "");
-  return { handle, url: `${defaultBase}${handle}` };
+function resolveSocialUrl(value: string, base: string): string {
+  if (/^https?:\/\//.test(value)) return value;
+  return `${base}${value.replace(/^@/, "")}`;
 }
 
 function buildContactLinks(): ContactLink[] {
@@ -32,19 +31,25 @@ function buildContactLinks(): ContactLink[] {
   const links: ContactLink[] = [];
 
   if (x) {
-    const { handle, url } = parseSocialEntry(x, "https://x.com/");
-    links.push({ label: "X", value: `@${handle}`, href: url });
+    links.push({
+      label: "X",
+      href: resolveSocialUrl(x, "https://x.com/"),
+      Icon: XIcon,
+    });
   }
   if (linkedin) {
-    const { handle, url } = parseSocialEntry(
-      linkedin,
-      "https://www.linkedin.com/in/",
-    );
-    links.push({ label: "LinkedIn", value: handle, href: url });
+    links.push({
+      label: "LinkedIn",
+      href: resolveSocialUrl(linkedin, "https://www.linkedin.com/in/"),
+      Icon: LinkedInIcon,
+    });
   }
   if (zenn) {
-    const { handle, url } = parseSocialEntry(zenn, "https://zenn.dev/");
-    links.push({ label: "Zenn", value: `@${handle}`, href: url });
+    links.push({
+      label: "Zenn",
+      href: resolveSocialUrl(zenn, "https://zenn.dev/"),
+      Icon: ZennIcon,
+    });
   }
 
   return links;
@@ -66,11 +71,8 @@ export function Contact() {
         className="flex items-end gap-4 border-b pb-4"
         style={{ borderColor: "var(--border-subtle)" }}
       >
-        <span
-          className="font-mono text-sm"
-          style={{ color: "var(--accent)" }}
-        >
-          04
+        <span className="font-mono text-sm" style={{ color: "var(--accent)" }}>
+          03
         </span>
         <span
           className="font-mono text-xs tracking-[0.3em] uppercase"
@@ -95,48 +97,53 @@ export function Contact() {
       </motion.p>
 
       {links.length > 0 ? (
-        <ul className="mt-10 grid gap-3 md:grid-cols-2">
-          {links.map((link, idx) => (
-            <motion.li
-              key={link.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-            >
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-center justify-between p-5 rounded-lg border transition-all"
-                style={{
-                  borderColor: "var(--border-subtle)",
-                  background: "rgba(39, 44, 65, 0.35)",
-                }}
+        <ul className="mt-10 grid gap-3 md:grid-cols-3">
+          {links.map((link, idx) => {
+            const { Icon } = link;
+            return (
+              <motion.li
+                key={link.label}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
               >
-                <div className="flex items-center gap-4">
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={link.label}
+                  className="group relative flex items-center justify-between p-5 rounded-lg border transition-all hover:-translate-y-0.5 overflow-hidden"
+                  style={{
+                    borderColor: "var(--border-subtle)",
+                    background: "rgba(39, 44, 65, 0.35)",
+                  }}
+                >
+                  <div
+                    className="absolute -right-8 -top-8 w-20 h-20 rounded-full blur-2xl opacity-10 transition-opacity group-hover:opacity-30"
+                    style={{ background: "var(--accent)" }}
+                  />
+                  <div className="relative flex items-center gap-4">
+                    <span style={{ color: "var(--accent)" }}>
+                      <Icon size={22} />
+                    </span>
+                    <span
+                      className="text-base md:text-lg font-medium"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      {link.label}
+                    </span>
+                  </div>
                   <span
-                    className="font-mono text-[10px] tracking-[0.3em] uppercase w-20"
+                    className="relative font-mono text-lg transition-transform group-hover:translate-x-1"
                     style={{ color: "var(--accent)" }}
                   >
-                    {link.label}
+                    →
                   </span>
-                  <span
-                    className="text-base md:text-lg"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {link.value}
-                  </span>
-                </div>
-                <span
-                  className="font-mono text-lg transition-transform group-hover:translate-x-1"
-                  style={{ color: "var(--accent)" }}
-                >
-                  →
-                </span>
-              </a>
-            </motion.li>
-          ))}
+                </a>
+              </motion.li>
+            );
+          })}
         </ul>
       ) : (
         <p
