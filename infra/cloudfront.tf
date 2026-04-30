@@ -6,14 +6,6 @@ resource "aws_cloudfront_origin_access_control" "site" {
   signing_protocol                  = "sigv4"
 }
 
-resource "aws_cloudfront_function" "index_rewrite" {
-  name    = "${var.project_name}-index-rewrite"
-  runtime = "cloudfront-js-2.0"
-  comment = "Rewrite directory paths to index.html"
-  publish = true
-  code    = file("${path.module}/functions/index_rewrite.js")
-}
-
 resource "aws_cloudfront_distribution" "site" {
   enabled             = true
   is_ipv6_enabled     = true
@@ -36,11 +28,6 @@ resource "aws_cloudfront_distribution" "site" {
     compress               = true
 
     cache_policy_id = "658327ea-f89d-4fab-a63d-7e88639e58f6"
-
-    function_association {
-      event_type   = "viewer-request"
-      function_arn = aws_cloudfront_function.index_rewrite.arn
-    }
   }
 
   custom_error_response {
