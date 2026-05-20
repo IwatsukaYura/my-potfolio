@@ -71,16 +71,6 @@ export function Hero() {
 
         <div className="flex items-center gap-3 mb-8 text-sm md:text-base">
           <span style={{ color: 'var(--text-muted)' }}>{profile.role}</span>
-          <span style={{ color: 'var(--accent)' }}>/</span>
-          <a
-            href={profile.companyUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="transition-colors hover:opacity-80"
-            style={{ color: 'var(--accent)' }}
-          >
-            {profile.company}
-          </a>
         </div>
 
         <p

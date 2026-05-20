@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'Yura Iwatsuka | SRE & Cloud Native Engineer',
   description:
-    '岩塚由楽 / 3-shake Inc. — SRE分野とクラウドネイティブアプリケーション開発を専門とするエンジニア。',
+    '岩塚由楽 — SRE分野とクラウドネイティブアプリケーション開発を専門とするエンジニア。',
 };
 
 export default function RootLayout({

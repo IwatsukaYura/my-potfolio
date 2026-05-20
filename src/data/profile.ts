@@ -12,8 +12,6 @@ export interface SocialLinks {
 export interface Profile {
   nameJa: string;
   nameEn: string;
-  company: string;
-  companyUrl: string;
   role: string;
   intro: string;
   profileImage: string;
@@ -25,8 +23,6 @@ export interface Profile {
 export const profile: Profile = {
   nameJa: '岩塚 由楽',
   nameEn: 'Iwatsuka Yura',
-  company: '3-shake Inc.',
-  companyUrl: 'https://3-shake.com/',
   role: 'SRE & Cloud Native Engineer',
   intro: 'SRE分野とクラウドネイティブアプリケーション開発をしています。',
   profileImage: '/profile.jpg',
